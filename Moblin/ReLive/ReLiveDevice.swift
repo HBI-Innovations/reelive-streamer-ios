@@ -405,6 +405,7 @@ final class ReLiveDevice: ObservableObject {
                 "commandFailedCount": commandFailedCount,
                 "uploadQueue": uploader.queueLength,
                 "uploadError": uploader.lastError ?? NSNull(),
+                "buttonConnected": reLiveButtonConnected(),
                 "uploadMode": uploader.mode,
                 "pendingCount": uploader.queueLength,
                 "pendingBytes": uploader.pendingBytes,

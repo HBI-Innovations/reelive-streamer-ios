@@ -163,6 +163,7 @@ struct ReLiveTableView: View {
             } else {
                 let newStream = SettingsStream(name: streamName)
                 newStream.url = fullUrl
+                newStream.codec = .h264avc // REELIVE: neue Tische senden H.264 (spielt überall)
                 model.database.streams.append(newStream)
                 changed = true
             }
@@ -185,6 +186,7 @@ struct ReLiveTableView: View {
         } else {
             let newStream = SettingsStream(name: streamName)
             newStream.url = fullUrl
+            newStream.codec = .h264avc // REELIVE: neue Tische senden H.264 (spielt überall)
             model.database.streams.append(newStream)
             activeStream = newStream
         }

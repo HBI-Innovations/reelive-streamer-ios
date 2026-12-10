@@ -1,3 +1,4 @@
+import GameController
 import SwiftUI
 
 /**
@@ -17,6 +18,7 @@ struct ReLiveDeviceSettingsView: View {
                 row("Tisch", [device.tableName, device.venueName].compactMap { $0 }.joined(separator: " · "))
                 row("Verbindung", device.connected ? "verbunden" : (device.lastMessage ?? "getrennt"))
                 row("Taste", "\(device.pressCount) gedrückt · \(device.unconfirmedCount) ohne Bestätigung")
+                row("Bluetooth-Taste", reLiveButtonConnected() ? "verbunden" : "nicht erkannt – Taste einmal drücken")
                 if device.testMode {
                     Text("Prüfmodus an: Lampe blinkt bei jedem Druck")
                         .foregroundColor(.orange)
@@ -52,7 +54,7 @@ struct ReLiveDeviceSettingsView: View {
             Text("Tisch-Handy")
         } footer: {
             Text(device.isConfigured
-                ? "Die Bluetooth-Taste am Tisch löst einen Buzzer aus – ohne Anmeldung. Kurzer Ton: angekommen. Tiefer Doppelton: nicht angekommen."
+                ? "Die Bluetooth-Taste am Tisch löst einen Buzzer aus – ohne Anmeldung. Vibration: Druck erkannt. Kurzer Ton: am Server angekommen. Tiefer Doppelton: nicht angekommen. Schläft die Taste, weckt sie der erste Druck nur auf."
                 : "Wird beim Tischwählen von selbst eingerichtet, wenn ein Konto der Halle (Inhaber/Personal) oder ein Admin angemeldet ist. Sonst im Portal unter „Tisch-Handys“ → „Handy einrichten“ den QR-Code mit der Kamera scannen.")
         }
     }
@@ -64,4 +66,9 @@ struct ReLiveDeviceSettingsView: View {
             Text(value).foregroundColor(.gray).multilineTextAlignment(.trailing)
         }
     }
+}
+
+/// Bluetooth-Auslöser melden sich bei iOS als Tastatur an. Ist keine da, schläft die Taste oder ist getrennt.
+func reLiveButtonConnected() -> Bool {
+    GCKeyboard.coalesced != nil
 }
