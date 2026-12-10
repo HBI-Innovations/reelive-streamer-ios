@@ -14,8 +14,8 @@ import Foundation
    (Auftrag `restartStream`, einmal je Revision).
  */
 @MainActor
-final class ReLiveStreamConfig {
-    static let shared = ReLiveStreamConfig()
+final class ReLiveRemoteSettings {
+    static let shared = ReLiveRemoteSettings()
 
     private static let appliedKey = "relive.streamConfig.appliedRevision"
     private static let restartKey = "relive.streamConfig.restartRevision"

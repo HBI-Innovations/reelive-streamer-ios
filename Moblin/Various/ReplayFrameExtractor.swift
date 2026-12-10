@@ -147,6 +147,11 @@ extension ReplayFrameExtractor: JobDelegate {
 class ReplayBuffer: @unchecked Sendable {
     private var initSegment: Data?
     private var dataSegments: Deque<RecorderDataSegment> = []
+    // REELIVE: wann zuletzt ein Stück ankam. Kommt nichts mehr nach, ist der Puffer alt
+    // (T3-VNEA schickte 03.–05.12. bei jedem Druck denselben alten Clip).
+    private var lastAppendAt: Date?
+    private(set) var isStale = false
+    private static let staleAfter: TimeInterval = 20
 
     func setInitSegment(data: Data) {
         replayQueue.async {
@@ -172,6 +177,8 @@ class ReplayBuffer: @unchecked Sendable {
     }
 
     private func appendDataSegmentInternal(segment: RecorderDataSegment) {
+        lastAppendAt = Date()
+        isStale = false
         dataSegments.append(segment)
         while stopTime() - startTime() > 30 {
             dataSegments.removeFirst()
@@ -180,6 +187,11 @@ class ReplayBuffer: @unchecked Sendable {
 
     private func createFileInternal(completion: @escaping (ReplayBufferFile?) -> Void) {
         guard let initSegment, !dataSegments.isEmpty else {
+            return completion(nil)
+        }
+        if let lastAppendAt, Date().timeIntervalSince(lastAppendAt) > Self.staleAfter {
+            logger.info("replay: Puffer seit \(Int(Date().timeIntervalSince(lastAppendAt))) s ohne Nachschub, kein alter Clip")
+            isStale = true
             return completion(nil)
         }
         let url = FileManager.default.temporaryDirectory.appendingPathComponent("\(UUID()).mp4")

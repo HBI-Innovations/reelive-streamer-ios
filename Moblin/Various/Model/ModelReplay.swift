@@ -26,6 +26,15 @@ extension Model {
                 DispatchQueue.main.async {
                     self.replay.isSaving = false
                     guard let file else {
+                        // REELIVE: Puffer hängt → Rekorder neu anwerfen, statt alte Clips zu liefern
+                        if self.replayBuffer.isStale {
+                            self.makeErrorToast(title: String(localized: "Replay-Puffer neu gestartet"),
+                                                subTitle: String(localized: "Dieser Druck nutzt den Server-Clip."))
+                            if !self.isRecording {
+                                self.stopRecorderIfNeeded(forceStop: true)
+                            }
+                            self.streamReplayEnabledUpdated()
+                        }
                         return
                     }
                     let replaySettings = self.replaysStorage.createReplay()

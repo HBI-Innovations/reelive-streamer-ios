@@ -336,7 +336,7 @@ final class ReLiveDevice: ObservableObject {
             switch command["type"] as? String {
             case "streamConfig":
                 if let config = command["config"] as? [String: Any] {
-                    ReLiveStreamConfig.shared.receive(config, model: model)
+                    ReLiveRemoteSettings.shared.receive(config, model: model)
                     await ack(id, accepted: true, error: nil)
                 } else {
                     await ack(id, accepted: false, error: "Sollzustand fehlt")
@@ -353,9 +353,9 @@ final class ReLiveDevice: ObservableObject {
             case "restartStream":
                 let revision = command["revision"] as? Int ?? 0
                 if let config = command["config"] as? [String: Any] {
-                    ReLiveStreamConfig.shared.receive(config, model: model)
+                    ReLiveRemoteSettings.shared.receive(config, model: model)
                 }
-                let (ok, info) = await ReLiveStreamConfig.shared.restart(revision: revision, model: model)
+                let (ok, info) = await ReLiveRemoteSettings.shared.restart(revision: revision, model: model)
                 await ack(id, accepted: ok, error: info)
                 return
             default:
@@ -415,8 +415,8 @@ final class ReLiveDevice: ObservableObject {
             var fullBody = body
             uploader.kick()
             if let model {
-                ReLiveStreamConfig.shared.apply(model: model)
-                fullBody["stream"] = ReLiveStreamConfig.shared.report(model: model)
+                ReLiveRemoteSettings.shared.apply(model: model)
+                fullBody["stream"] = ReLiveRemoteSettings.shared.report(model: model)
                 fullBody["streamUrlHost"] = URLComponents(string: model.stream.url)?.host ?? NSNull()
                 fullBody["overlayError"] = ReLiveOverlayStatus.lastError ?? NSNull()
             }
@@ -425,7 +425,7 @@ final class ReLiveDevice: ObservableObject {
                 let (json, _) = try await request("POST", "/heartbeat", body: fullBody)
                 testMode = json["testMode"] as? Bool ?? false
                 if let model, let config = json["streamConfig"] as? [String: Any] {
-                    ReLiveStreamConfig.shared.receive(config, model: model)
+                    ReLiveRemoteSettings.shared.receive(config, model: model)
                 }
             } catch let DeviceError.http(status, _) where status == 401 {
                 unauthorized(tokenUsed: tokenUsed)
