@@ -1,0 +1,259 @@
+import SwiftUI
+import Vision
+import WebKit
+
+struct WidgetCrop: @unchecked Sendable {
+    let crop: SettingsWidgetCrop
+    let sceneWidget: SettingsSceneWidget
+}
+
+private func createStyleSheetSource(styleSheet: String) -> String? {
+    guard !styleSheet.isEmpty else {
+        return nil
+    }
+    guard let styleSheetData = styleSheet.data(using: .utf8) else {
+        logger.info("Failed to encode browser style sheet to UTF-8.")
+        return nil
+    }
+    return """
+    var style = document.createElement('style');
+    style.type = 'text/css';
+    style.innerHTML = window.atob('\(styleSheetData.base64EncodedString())');
+    document.head.appendChild(style);
+    """
+}
+
+private func videoScript() -> String {
+    loadStringResource(name: "video", ext: "js")
+}
+
+@MainActor
+private func addScript(_ configuration: WKWebViewConfiguration,
+                       _ script: String,
+                       _ injectionTime: WKUserScriptInjectionTime)
+{
+    configuration.userContentController.addUserScript(.init(
+        source: script,
+        injectionTime: injectionTime,
+        forMainFrameOnly: false
+    ))
+}
+
+final class BrowserEffect: VideoEffect, @unchecked Sendable {
+    let webView: WKWebView
+    private var snapshot: CIImage?
+    let width: Double
+    let height: Double
+    private let url: URL
+    private(set) var isLoaded: Bool
+    private let mode: SettingsWidgetBrowserMode
+    private var baseFps: Double
+    private var fps: Double
+    private let snapshotTimer = SimpleTimer(queue: .main)
+    var startLoadingTime = ContinuousClock.now
+    private let scale: Double
+    private var sceneWidget: SettingsSceneWidget?
+    private var crops: [WidgetCrop] = []
+    private let server: BrowserEffectServer
+    private var stopped = false
+    private var suspended = false
+    private let snapshotConfiguration: WKSnapshotConfiguration
+
+    @MainActor
+    init(
+        url: URL,
+        styleSheet: String,
+        widget: SettingsWidgetBrowser,
+        moblinAccess: Bool
+    ) {
+        scale = screenScale()
+        self.url = url
+        baseFps = Double(widget.baseFps)
+        fps = baseFps
+        isLoaded = false
+        mode = widget.mode
+        width = Double(widget.width)
+        height = Double(widget.height)
+        snapshotConfiguration = WKSnapshotConfiguration()
+        snapshotConfiguration.snapshotWidth = NSNumber(value: width / scale)
+        let configuration = WKWebViewConfiguration()
+        configuration.allowsInlineMediaPlayback = true
+        configuration.allowsPictureInPictureMediaPlayback = false
+        configuration.mediaTypesRequiringUserActionForPlayback = []
+        if let source = createStyleSheetSource(styleSheet: styleSheet) {
+            addScript(configuration, source, .atDocumentEnd)
+        }
+        addScript(configuration, videoScript(), .atDocumentStart)
+        server = BrowserEffectServer(configuration: configuration, moblinAccess: moblinAccess)
+        webView = WKWebView(frame: CGRect(x: 0, y: 0, width: width, height: height),
+                            configuration: configuration)
+        webView.isOpaque = false
+        webView.backgroundColor = .clear
+        webView.scrollView.backgroundColor = .clear
+        webView.scrollView.showsVerticalScrollIndicator = false
+        webView.scrollView.showsHorizontalScrollIndicator = false
+        super.init()
+        server.webView = webView
+        server.delegate = self
+    }
+
+    deinit {
+        webView.configuration.userContentController.removeAllScriptMessageHandlers()
+        stopTakeSnapshots()
+    }
+
+    override func isEnabled() -> Bool {
+        mode != .audioOnly && snapshot != nil
+    }
+
+    @MainActor
+    func sendChatMessage(post: ChatPost) {
+        server.sendChatMessage(post: post)
+    }
+
+    var host: String {
+        url.host() ?? "?"
+    }
+
+    @MainActor
+    var progress: Int {
+        Int(100 * webView.estimatedProgress)
+    }
+
+    func stop() {
+        stopTakeSnapshots()
+    }
+
+    @MainActor
+    func reload() {
+        webView.reload()
+    }
+
+    @MainActor
+    func setSceneWidget(sceneWidget: SettingsSceneWidget?, crops: [WidgetCrop]) {
+        stopTakeSnapshots()
+        if sceneWidget != nil || !crops.isEmpty {
+            setSceneWidgetEnabled(sceneWidget: sceneWidget, crops: crops)
+        } else if isLoaded {
+            setSceneWidgetLoaded()
+        }
+    }
+
+    override func execute(_ image: CIImage, _ info: VideoEffectInfo) -> CIImage {
+        guard let snapshot else {
+            return image
+        }
+        var image = image
+        if let sceneWidget {
+            image = applyEffectsResizeMirrorMove(snapshot, sceneWidget, false, image.extent, info)
+                .composited(over: image)
+        }
+        for crop in crops {
+            let y = Int(snapshot.extent.height) - crop.crop.y - crop.crop.height
+            image = snapshot
+                .cropped(to: CGRect(x: crop.crop.x,
+                                    y: y,
+                                    width: crop.crop.width,
+                                    height: crop.crop.height))
+                .translated(x: -Double(crop.crop.x), y: Double(y))
+                .resizeMirror(crop.sceneWidget.layout, image.extent.size, false)
+                .move(crop.sceneWidget.layout, image.extent.size)
+                .cropped(to: image.extent)
+                .composited(over: image)
+        }
+        return image
+    }
+
+    @MainActor
+    private func setSceneWidgetEnabled(sceneWidget: SettingsSceneWidget?, crops: [WidgetCrop]) {
+        processorPipelineQueue.async {
+            self.sceneWidget = sceneWidget
+            self.crops = crops
+        }
+        if !isLoaded {
+            startLoadingTime = .now
+            webView.load(URLRequest(url: url))
+            server.enable()
+            isLoaded = true
+        }
+        stopped = false
+        startTakeSnapshots()
+    }
+
+    @MainActor
+    private func setSceneWidgetLoaded() {
+        processorPipelineQueue.async {
+            self.snapshot = nil
+        }
+        webView.loadHTMLString("<html></html>", baseURL: nil)
+        server.disable()
+        isLoaded = false
+    }
+
+    @MainActor
+    private func startTakeSnapshots() {
+        guard !stopped, mode == .periodicAudioAndVideo else {
+            return
+        }
+        resumeTakeSnapshots()
+    }
+
+    private func stopTakeSnapshots() {
+        stopped = true
+        snapshotTimer.stop()
+    }
+
+    private func suspendTakeSnapshots() {
+        suspended = true
+        snapshotTimer.stop()
+        processorPipelineQueue.async { [weak self] in
+            self?.snapshot = nil
+        }
+    }
+
+    @MainActor
+    private func resumeTakeSnapshots() {
+        suspended = false
+        takeSnapshots(takeSnapshotTime: 0)
+    }
+
+    @MainActor
+    private func takeSnapshots(takeSnapshotTime: Double) {
+        snapshotTimer.startSingleShot(timeout: max(1 / fps - takeSnapshotTime, 0.001)) { [weak self] in
+            guard let self else {
+                return
+            }
+            let takeSnapshotBeginTime = ContinuousClock.now
+            webView.takeSnapshot(with: snapshotConfiguration) { [weak self] image, _ in
+                guard let self, !stopped, !suspended else {
+                    return
+                }
+                let takeSnapshotTime = takeSnapshotBeginTime.duration(to: .now)
+                takeSnapshots(takeSnapshotTime: takeSnapshotTime.seconds)
+                guard let image else {
+                    return
+                }
+                processorPipelineQueue.async {
+                    self.snapshot = CIImage(image: image)
+                }
+            }
+        }
+    }
+}
+
+extension BrowserEffect: BrowserEffectServerDelegate {
+    func browserEffectServerVideoPlaying() {
+        fps = 30
+        if mode != .audioOnly {
+            resumeTakeSnapshots()
+        }
+    }
+
+    func browserEffectServerVideoEnded() {
+        fps = baseFps
+        guard mode != .periodicAudioAndVideo else {
+            return
+        }
+        suspendTakeSnapshots()
+    }
+}

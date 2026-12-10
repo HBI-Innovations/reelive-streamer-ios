@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>ReLive Remote</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --red:    #ff3333;
+    --bg:     #0a0a0a;
+    --card:   #141414;
+    --border: #222;
+    --muted:  #555;
+    --text:   #eee;
+    --green:  #22c55e;
+    --yellow: #eab308;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    min-height: 100dvh;
+  }
+
+  /* ── Login ── */
+  #login-screen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100dvh;
+    padding: 24px;
+  }
+
+  .logo {
+    font-size: 42px;
+    font-weight: 900;
+    letter-spacing: -1px;
+    margin-bottom: 8px;
+  }
+  .logo span { color: var(--red); }
+
+  .subtitle {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 40px;
+  }
+
+  .form { width: 100%; max-width: 320px; display: flex; flex-direction: column; gap: 12px; }
+
+  input {
+    background: #1a1a1a;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--text);
+    font-size: 15px;
+    padding: 14px 16px;
+    width: 100%;
+    outline: none;
+  }
+  input:focus { border-color: var(--red); }
+
+  .btn {
+    background: var(--red);
+    border: none;
+    border-radius: 10px;
+    color: #fff;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 14px;
+    width: 100%;
+    transition: opacity .15s;
+  }
+  .btn:disabled { opacity: .45; cursor: default; }
+  .btn.secondary { background: #1e1e1e; border: 1px solid var(--border); }
+
+  .error-msg {
+    color: var(--red);
+    font-size: 13px;
+    text-align: center;
+    min-height: 18px;
+  }
+
+  /* ── App shell ── */
+  #app-screen { display: none; flex-direction: column; min-height: 100dvh; }
+
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border);
+    background: var(--card);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+
+  .header-left { display: flex; flex-direction: column; }
+  .header-title { font-size: 16px; font-weight: 800; }
+  .header-table { font-size: 11px; color: var(--muted); margin-top: 1px; }
+
+  .status-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--muted);
+    display: inline-block;
+    margin-right: 6px;
+  }
+  .status-dot.online  { background: var(--green); box-shadow: 0 0 6px var(--green); }
+  .status-dot.offline { background: var(--muted); }
+
+  main { padding: 16px; display: flex; flex-direction: column; gap: 12px; max-width: 480px; margin: 0 auto; width: 100%; }
+
+  /* ── Cards ── */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+  }
+
+  .card-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+
+  /* ── Big stream button ── */
+  #btn-stream {
+    width: 100%;
+    padding: 18px;
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: .02em;
+    border-radius: 14px;
+  }
+  #btn-stream.live { background: #7f1d1d; border: 2px solid var(--red); }
+
+  /* ── Toggle row ── */
+  .toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .toggle-row:last-child { border-bottom: none; padding-bottom: 0; }
+  .toggle-row:first-child { padding-top: 0; }
+
+  .toggle-label { font-size: 14px; }
+
+  .toggle {
+    position: relative;
+    width: 44px; height: 26px;
+    flex-shrink: 0;
+  }
+  .toggle input { opacity: 0; width: 0; height: 0; }
+  .toggle-slider {
+    position: absolute; inset: 0;
+    background: #333;
+    border-radius: 13px;
+    cursor: pointer;
+    transition: background .2s;
+  }
+  .toggle-slider::after {
+    content: "";
+    position: absolute;
+    width: 20px; height: 20px;
+    background: #fff;
+    border-radius: 50%;
+    top: 3px; left: 3px;
+    transition: transform .2s;
+  }
+  .toggle input:checked + .toggle-slider { background: var(--red); }
+  .toggle input:checked + .toggle-slider::after { transform: translateX(18px); }
+
+  /* ── Scene list ── */
+  .scene-list { display: flex; flex-direction: column; gap: 8px; }
+
+  .scene-btn {
+    background: #1a1a1a;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--text);
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 12px 14px;
+    text-align: left;
+    width: 100%;
+    transition: background .1s, border-color .1s;
+  }
+  .scene-btn.active {
+    background: rgba(255,51,51,.12);
+    border-color: var(--red);
+    color: var(--red);
+    font-weight: 700;
+  }
+
+  /* ── Bitrate list ── */
+  .bitrate-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+
+  .bitrate-btn {
+    background: #1a1a1a;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--text);
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 10px 6px;
+    text-align: center;
+    transition: background .1s, border-color .1s;
+  }
+  .bitrate-btn.active {
+    background: rgba(255,51,51,.12);
+    border-color: var(--red);
+    color: var(--red);
+  }
+
+  /* ── Status bar ── */
+  .status-bar {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .status-item strong { color: var(--text); }
+
+  /* ── Connecting overlay ── */
+  #connecting {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,.75);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    z-index: 100;
+    backdrop-filter: blur(4px);
+  }
+  #connecting p { color: var(--muted); font-size: 14px; }
+
+  .spinner {
+    width: 36px; height: 36px;
+    border: 3px solid #333;
+    border-top-color: var(--red);
+    border-radius: 50%;
+    animation: spin .7s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<!-- ── Login ──────────────────────────────────────────────────────────── -->
+<div id="login-screen">
+  <div class="logo">RE<span>3</span>LIVE</div>
+  <div class="subtitle">Remote Control</div>
+  <div class="form">
+    <input id="email"    type="email"    placeholder="E-Mail" autocomplete="email">
+    <input id="password" type="password" placeholder="Passwort" autocomplete="current-password">
+    <div class="error-msg" id="login-error"></div>
+    <button class="btn" id="btn-login">Einloggen</button>
+  </div>
+</div>
+
+<!-- ── App ────────────────────────────────────────────────────────────── -->
+<div id="app-screen">
+
+  <header>
+    <div class="header-left">
+      <div class="header-title">RE<span style="color:var(--red)">3</span>LIVE Remote</div>
+      <div class="header-table" id="header-table">–</div>
+    </div>
+    <div style="display:flex;align-items:center;gap:12px">
+      <span id="ws-status"><span class="status-dot offline" id="dot"></span><span id="status-text" style="font-size:12px;color:var(--muted)">Verbinde…</span></span>
+      <button class="btn secondary" style="width:auto;padding:6px 12px;font-size:12px" id="btn-logout">Logout</button>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- Stream-Button -->
+    <button class="btn" id="btn-stream" disabled>⏸ Nicht verbunden</button>
+
+    <!-- Schnellsteuerung -->
+    <div class="card">
+      <div class="card-label">Steuerung</div>
+      <div class="toggle-row">
+        <span class="toggle-label">Ton stumm</span>
+        <label class="toggle"><input type="checkbox" id="toggle-mute"><span class="toggle-slider"></span></label>
+      </div>
+      <div class="toggle-row">
+        <span class="toggle-label">Aufnahme</span>
+        <label class="toggle"><input type="checkbox" id="toggle-record"><span class="toggle-slider"></span></label>
+      </div>
+      <div class="toggle-row">
+        <span class="toggle-label">Taschenlampe</span>
+        <label class="toggle"><input type="checkbox" id="toggle-torch"><span class="toggle-slider"></span></label>
+      </div>
+    </div>
+
+    <!-- Status -->
+    <div class="card">
+      <div class="card-label">Status</div>
+      <div class="status-bar">
+        <div class="status-item">Bitrate <strong id="stat-bitrate">–</strong></div>
+        <div class="status-item">Uptime <strong id="stat-uptime">–</strong></div>
+        <div class="status-item">Akku <strong id="stat-battery">–</strong></div>
+      </div>
+    </div>
+
+    <!-- Szenen -->
+    <div class="card" id="card-scenes">
+      <div class="card-label">Szenen</div>
+      <div class="scene-list" id="scene-list"><div style="color:var(--muted);font-size:13px">Lade…</div></div>
+    </div>
+
+    <!-- Bitraten -->
+    <div class="card" id="card-bitrates">
+      <div class="card-label">Bitrate-Presets</div>
+      <div class="bitrate-grid" id="bitrate-grid"><div style="color:var(--muted);font-size:13px">Lade…</div></div>
+    </div>
+
+  </main>
+
+  <!-- Connecting-Overlay -->
+  <div id="connecting">
+    <div class="spinner"></div>
+    <p id="connecting-msg">Verbinde mit iPhone…</p>
+  </div>
+
+</div>
+
+<script>
+// ── Config ────────────────────────────────────────────────────────────────────
+const API = "https://buzzershot.reelive.de";
+const tableId = location.pathname.split("/").filter(Boolean).pop();
+
+// ── State ─────────────────────────────────────────────────────────────────────
+let ws = null;
+let nextId = 1;
+let scenes = [];
+let bitratePresets = [];
+let currentSceneId = null;
+let currentBitrateId = null;
+let isStreaming = false;
+let reconnectTimer = null;
+let pingTimer = null;
+let relayData = null;
+
+// ── DOM refs ──────────────────────────────────────────────────────────────────
+const loginScreen   = document.getElementById("login-screen");
+const appScreen     = document.getElementById("app-screen");
+const loginError    = document.getElementById("login-error");
+const btnLogin      = document.getElementById("btn-login");
+const btnLogout     = document.getElementById("btn-logout");
+const btnStream     = document.getElementById("btn-stream");
+const dot           = document.getElementById("dot");
+const statusText    = document.getElementById("status-text");
+const headerTable   = document.getElementById("header-table");
+const connectingEl  = document.getElementById("connecting");
+const connectingMsg = document.getElementById("connecting-msg");
+const toggleMute    = document.getElementById("toggle-mute");
+const toggleRecord  = document.getElementById("toggle-record");
+const toggleTorch   = document.getElementById("toggle-torch");
+const sceneList     = document.getElementById("scene-list");
+const bitrateGrid   = document.getElementById("bitrate-grid");
+const statBitrate   = document.getElementById("stat-bitrate");
+const statUptime    = document.getElementById("stat-uptime");
+const statBattery   = document.getElementById("stat-battery");
+
+// ── Auth ──────────────────────────────────────────────────────────────────────
+function getToken() { return localStorage.getItem("reelive_token"); }
+function setToken(t) { localStorage.setItem("reelive_token", t); }
+function clearToken() { localStorage.removeItem("reelive_token"); }
+
+async function doLogin() {
+  const email    = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+  if (!email || !password) return;
+
+  btnLogin.disabled = true;
+  loginError.textContent = "";
+
+  try {
+    const res = await fetch(`${API}/api/auth/login`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email, password }),
+    });
+    const json = await res.json();
+    if (!res.ok) throw new Error(json.error || "Login fehlgeschlagen");
+
+    const token = json.token;
+    const roles  = json.user?.roles ?? [];
+    if (!roles.includes("admin")) throw new Error("Kein Admin-Zugang");
+
+    setToken(token);
+    startApp();
+  } catch (e) {
+    loginError.textContent = e.message;
+  } finally {
+    btnLogin.disabled = false;
+  }
+}
+
+// ── App start ─────────────────────────────────────────────────────────────────
+async function startApp() {
+  const token = getToken();
+  if (!token) { showLogin(); return; }
+
+  loginScreen.style.display = "none";
+  appScreen.style.display   = "flex";
+  connectingEl.classList.remove("hidden");
+  connectingMsg.textContent = "Lade Tischdaten…";
+
+  try {
+    const res = await fetch(`${API}/api/app/tables/${tableId}/remote-control`, {
+      headers: { Authorization: `Bearer ${token}` },
+    });
+    if (res.status === 401) { clearToken(); showLogin(); return; }
+    if (!res.ok) throw new Error("Tisch nicht gefunden");
+
+    relayData = await res.json();
+    headerTable.textContent = relayData.table_name ?? tableId;
+    connectingMsg.textContent = "Verbinde mit iPhone…";
+    connectRelay();
+  } catch (e) {
+    connectingMsg.textContent = e.message;
+  }
+}
+
+function showLogin() {
+  loginScreen.style.display = "flex";
+  appScreen.style.display   = "none";
+}
+
+// ── WebSocket relay ───────────────────────────────────────────────────────────
+function connectRelay() {
+  if (ws) { ws.close(); ws = null; }
+  clearTimeout(reconnectTimer);
+
+  const connectionId = crypto.randomUUID();
+  const url = `${relayData.relay_url}/bridge/data/${relayData.bridge_id}/${connectionId}`;
+
+  ws = new WebSocket(url);
+
+  ws.onopen = () => {
+    setConnected(true);
+    sendRequest({ getSettings: {} });
+    sendRequest({ getStatus: {} });
+    sendRequest({ startStatus: { interval: 2, filter: { topRight: true } } });
+  };
+
+  ws.onmessage = (e) => {
+    try { handleMessage(JSON.parse(e.data)); } catch {}
+  };
+
+  ws.onclose = () => {
+    setConnected(false);
+    reconnectTimer = setTimeout(connectRelay, 4000);
+  };
+
+  ws.onerror = () => { ws.close(); };
+}
+
+function setConnected(on) {
+  dot.className         = "status-dot " + (on ? "online" : "offline");
+  statusText.textContent = on ? "Verbunden" : "Getrennt";
+  btnStream.disabled     = !on;
+  connectingEl.classList.toggle("hidden", on);
+}
+
+// ── Protocol ──────────────────────────────────────────────────────────────────
+function handleMessage(msg) {
+  if (msg.ping !== undefined)     { send({ pong: {} }); return; }
+  if (msg.event !== undefined)    { handleEvent(msg.event.data); return; }
+  if (msg.response !== undefined) { handleResponse(msg.response.data); return; }
+}
+
+function handleEvent(data) {
+  if (data.state)  applyState(data.state.data);
+  if (data.status) applyStatusTopRight(data.status.topRight);
+}
+
+function handleResponse(data) {
+  if (data?.getSettings) applySettings(data.getSettings.data);
+  if (data?.getStatus)   applyStatus(data.getStatus);
+}
+
+function applyState(s) {
+  if (s.streaming !== undefined) setStreamingUI(s.streaming);
+  if (s.recording !== undefined) setToggle(toggleRecord, s.recording);
+  if (s.muted     !== undefined) setToggle(toggleMute, s.muted);
+  if (s.torchOn   !== undefined) setToggle(toggleTorch, s.torchOn);
+  if (s.scene     !== undefined) { currentSceneId = s.scene; renderScenes(); }
+  if (s.bitrate   !== undefined) { currentBitrateId = s.bitrate; renderBitrates(); }
+}
+
+function applySettings(s) {
+  if (!s) return;
+  if (s.scenes)        { scenes = s.scenes; renderScenes(); }
+  if (s.bitratePresets) { bitratePresets = s.bitratePresets; renderBitrates(); }
+}
+
+function applyStatus(s) {
+  if (s?.general?.isLive     !== undefined) setStreamingUI(s.general.isLive);
+  if (s?.general?.isMuted    !== undefined) setToggle(toggleMute,   s.general.isMuted);
+  if (s?.general?.isRecording !== undefined) setToggle(toggleRecord, s.general.isRecording);
+  if (s?.general?.batteryLevel !== undefined) {
+    statBattery.textContent = s.general.batteryLevel + "%";
+  }
+}
+
+function applyStatusTopRight(tr) {
+  if (!tr) return;
+  if (tr.bitrate?.text) statBitrate.textContent = tr.bitrate.text;
+  if (tr.uptime?.text)  statUptime.textContent  = tr.uptime.text;
+}
+
+// ── UI helpers ────────────────────────────────────────────────────────────────
+function setStreamingUI(on) {
+  isStreaming          = on;
+  btnStream.textContent = on ? "🔴 LIVE — Stoppen" : "▶ Stream starten";
+  btnStream.className   = "btn" + (on ? " live" : "");
+}
+
+function setToggle(el, on) { el.checked = on; }
+
+function renderScenes() {
+  sceneList.innerHTML = "";
+  if (!scenes.length) {
+    sceneList.innerHTML = '<div style="color:var(--muted);font-size:13px">Keine Szenen</div>';
+    return;
+  }
+  for (const sc of scenes) {
+    const btn = document.createElement("button");
+    btn.className   = "scene-btn" + (sc.id === currentSceneId ? " active" : "");
+    btn.textContent = sc.name;
+    btn.onclick     = () => sendRequest({ setScene: { id: sc.id } });
+    sceneList.appendChild(btn);
+  }
+}
+
+function renderBitrates() {
+  bitrateGrid.innerHTML = "";
+  if (!bitratePresets.length) {
+    bitrateGrid.innerHTML = '<div style="color:var(--muted);font-size:13px">Keine Presets</div>';
+    return;
+  }
+  for (const bp of bitratePresets) {
+    const kbps = Math.round(bp.bitrate / 1000);
+    const btn  = document.createElement("button");
+    btn.className   = "bitrate-btn" + (bp.id === currentBitrateId ? " active" : "");
+    btn.textContent = kbps >= 1000 ? (kbps / 1000).toFixed(1) + " Mbps" : kbps + " kbps";
+    btn.onclick     = () => sendRequest({ setBitratePreset: { id: bp.id } });
+    bitrateGrid.appendChild(btn);
+  }
+}
+
+// ── Send helpers ──────────────────────────────────────────────────────────────
+function sendRequest(data) { send({ request: { id: nextId++, data } }); }
+function send(msg) {
+  if (ws?.readyState === WebSocket.OPEN) ws.send(JSON.stringify(msg));
+}
+
+// ── Event listeners ───────────────────────────────────────────────────────────
+btnLogin.addEventListener("click", doLogin);
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Enter" && loginScreen.style.display !== "none") doLogin();
+});
+
+btnLogout.addEventListener("click", () => {
+  clearToken();
+  if (ws) { ws.close(); ws = null; }
+  showLogin();
+});
+
+btnStream.addEventListener("click", () => sendRequest({ setStream: { on: !isStreaming } }));
+
+toggleMute.addEventListener("change",   (e) => sendRequest({ setMute:    { on: e.target.checked } }));
+toggleRecord.addEventListener("change", (e) => sendRequest({ setRecord:  { on: e.target.checked } }));
+toggleTorch.addEventListener("change",  (e) => sendRequest({ setTorch:   { on: e.target.checked } }));
+
+// ── Boot ──────────────────────────────────────────────────────────────────────
+if (!tableId || tableId === "remote") {
+  connectingMsg.textContent = "Ungültige URL — keine Tisch-ID";
+} else if (getToken()) {
+  startApp();
+} else {
+  showLogin();
+}
+</script>
+</body>
+</html>
