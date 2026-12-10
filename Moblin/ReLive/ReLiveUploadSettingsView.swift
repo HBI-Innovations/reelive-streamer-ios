@@ -25,14 +25,22 @@ struct ReLiveUploadSettingsView: View {
                 }
             if enabled {
                 Toggle("Nur im WLAN", isOn: $wifiOnly)
+                Picker("Hochladen", selection: Binding(get: { uploader.mode },
+                                                      set: { uploader.mode = $0 }))
+                {
+                    Text("Sofort").tag("sofort")
+                    Text("Nach der Sendung").tag("nicht_live")
+                    Text("Nur auf Abruf").tag("spaeter")
+                }
                 HStack {
                     Text("Stand")
                     Spacer()
                     Text(stand).foregroundColor(.gray)
                 }
                 if offen > 0 {
-                    Button("Jetzt versuchen") {
+                    Button("Wartende Clips jetzt hochladen") {
                         uploader.syncPending(replays)
+                        uploader.uploadPendingNow()
                     }
                 }
             }

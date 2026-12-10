@@ -56,15 +56,69 @@ final class ReLiveReplayUploader: ObservableObject {
     private let eventKey = "relive.upload.events"
     static let enabledKey = "relive.upload.enabled"
     static let wifiOnlyKey = "relive.upload.wifiOnly"
+    /// Wann hochgeladen wird: "sofort", "nicht_live" (erst nach der Sendung) oder "spaeter" (nur auf Abruf).
+    static let modeKey = "relive.upload.mode"
+    /// Einmaliger Abruf (Knopf oder Auftrag vom Server): lädt trotz Modus alles Wartende hoch.
+    private var forced = false
 
     private init() {
         // Standard: an, und nicht ueber Mobilfunk. Erst registrieren, damit die Abfrage unten nicht false liefert.
-        UserDefaults.standard.register(defaults: [Self.enabledKey: true, Self.wifiOnlyKey: true])
+        UserDefaults.standard.register(defaults: [Self.enabledKey: true, Self.wifiOnlyKey: true,
+                                                  Self.modeKey: "nicht_live"])
     }
 
     var isEnabled: Bool { UserDefaults.standard.bool(forKey: Self.enabledKey) }
     var wifiOnly: Bool { UserDefaults.standard.bool(forKey: Self.wifiOnlyKey) }
     var queueLength: Int { queue.count }
+
+    var mode: String {
+        get { UserDefaults.standard.string(forKey: Self.modeKey) ?? "nicht_live" }
+        set {
+            guard ["sofort", "nicht_live", "spaeter"].contains(newValue) else { return }
+            UserDefaults.standard.set(newValue, forKey: Self.modeKey)
+            objectWillChange.send()
+            kick()
+        }
+    }
+
+    /// Darf gerade hochgeladen werden? Während der Sendung nicht (Bandbreite gehört dem Stream).
+    private var mayUploadNow: Bool {
+        if forced {
+            return true
+        }
+        switch mode {
+        case "sofort":
+            return true
+        case "spaeter":
+            return false
+        default:
+            return !(MoblinApp.globalModel?.isLive ?? false)
+        }
+    }
+
+    /// Wartende Clips jetzt hochladen (Knopf in der App oder Auftrag `upload_pending`).
+    func uploadPendingNow() {
+        forced = true
+        kick()
+    }
+
+    /// Regelmäßig (Heartbeat) und nach Sendeende: Warteschlange anstoßen, falls jetzt erlaubt.
+    func kick() {
+        guard !queue.isEmpty else {
+            forced = false
+            return
+        }
+        Task { await drain() }
+    }
+
+    /// Anzahl und Größe der wartenden Clips (für Anzeige und Heartbeat).
+    var pendingBytes: Int64 {
+        queue.reduce(0) { sum, replay in
+            let attributes = try? FileManager.default.attributesOfItem(atPath: replay.url().path)
+            let size = (attributes?[.size] as? NSNumber)?.int64Value ?? 0
+            return sum + size
+        }
+    }
 
     func isUploaded(_ replay: ReplaySettings) -> Bool {
         uploadedIds.contains(replay.id.uuidString)
@@ -139,7 +193,12 @@ final class ReLiveReplayUploader: ObservableObject {
         guard !busy else { return }
         busy = true
         defer { busy = false }
-        while isEnabled, let index = queue.firstIndex(where: { !held.contains($0.id) }) {
+        defer {
+            if queue.isEmpty {
+                forced = false
+            }
+        }
+        while isEnabled, mayUploadNow, let index = queue.firstIndex(where: { !held.contains($0.id) }) {
             let replay = queue.remove(at: index)
             if isUploaded(replay) { continue }
             do {

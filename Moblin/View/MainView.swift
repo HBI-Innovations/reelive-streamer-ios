@@ -478,7 +478,7 @@ struct MainView: View {
                         .padding(.top, -7)
                 }
             }
-            .gesture(
+            .simultaneousGesture(
                 MagnificationGesture()
                     .onChanged { amount in
                         model.changeZoomX(amount: Float(amount))
@@ -549,7 +549,7 @@ struct MainView: View {
                         .padding(.trailing, -1)
                 }
             }
-            .gesture(
+            .simultaneousGesture(
                 MagnificationGesture()
                     .onChanged { amount in
                         model.changeZoomX(amount: Float(amount))

@@ -136,13 +136,19 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Moblin Einstellungen"
+            "value" : "REELIVE Einstellungen"
           }
         },
         "zh-Hant-TW" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Moblin 設定"
+            "value" : "REELIVE 設定"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "REELIVE settings"
           }
         }
       }
@@ -154,61 +160,61 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Moblin kommuniziert mit DJI-Kameras über Bluetooth."
+            "value" : "REELIVE kommuniziert mit DJI-Kameras über Bluetooth."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Moblin communicates with DJI cameras using Bluetooth."
+            "value" : "REELIVE communicates with DJI cameras using Bluetooth."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Moblin communique avec les caméras DJI par Bluetooth"
+            "value" : "REELIVE communique avec les caméras DJI par Bluetooth"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Moblin tcomunica con DJI usando il Bluetooth."
+            "value" : "REELIVE tcomunica con DJI usando il Bluetooth."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Moblin communiceert met DJI-camera's via Bluetooth."
+            "value" : "REELIVE communiceert met DJI-camera's via Bluetooth."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Moblin komunikuje się z kamerami DJI przez Bluetooth"
+            "value" : "REELIVE komunikuje się z kamerami DJI przez Bluetooth"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Moblin использует Bluetooth для подключения к камерам DJI"
+            "value" : "REELIVE использует Bluetooth для подключения к камерам DJI"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Moblin Bluetooth'u DJI kameraları için kullanır."
+            "value" : "REELIVE Bluetooth'u DJI kameraları için kullanır."
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Moblin 使用藍芽與 DJI 設備進行連線"
+            "value" : "REELIVE 使用藍芽與 DJI 設備進行連線"
           }
         },
         "zh-Hant-TW" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Moblin 需使用藍牙與 DJI 相機進行通訊。"
+            "value" : "REELIVE 需使用藍牙與 DJI 相機進行通訊。"
           }
         },
         "zh-HK" : {
@@ -226,31 +232,31 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Moblin streamt live Videos von der Kamera."
+            "value" : "REELIVE streamt live Videos von der Kamera."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Moblin live streams video from the camera."
+            "value" : "REELIVE live streams video from the camera."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Moblin transmite vídeo en directo desde la cámara"
+            "value" : "REELIVE transmite vídeo en directo desde la cámara"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Moblin utilise la caméra pour capter et diffuser de la vidéo."
+            "value" : "REELIVE utilise la caméra pour capter et diffuser de la vidéo."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Moblin trasmette in streaming video dalla videocamera."
+            "value" : "REELIVE trasmette in streaming video dalla videocamera."
           }
         },
         "ko" : {
@@ -262,37 +268,37 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Moblin streamt live video van de camera."
+            "value" : "REELIVE streamt live video van de camera."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Moblin stremuje live z kamery"
+            "value" : "REELIVE stremuje live z kamery"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Moblin транслирует видео с камеры"
+            "value" : "REELIVE транслирует видео с камеры"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Moblin yayın yaparken kameranızı kullanır."
+            "value" : "REELIVE yayın yaparken kameranızı kullanır."
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Moblin 串流影像來自相機。"
+            "value" : "REELIVE 串流影像來自相機。"
           }
         },
         "zh-Hant-TW" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Moblin 實況畫面來自相機。"
+            "value" : "REELIVE 實況畫面來自相機。"
           }
         },
         "zh-HK" : {
@@ -310,55 +316,55 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Moblin kann deine Herzfrequenz im Stream anzeigen."
+            "value" : "REELIVE kann deine Herzfrequenz im Stream anzeigen."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Moblin can show your heart rate on stream."
+            "value" : "REELIVE can show your heart rate on stream."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Moblin peut afficher votre fréquence cardiaque sur le stream."
+            "value" : "REELIVE peut afficher votre fréquence cardiaque sur le stream."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Moblin può mostrare la tua frequenza cardiaca in live."
+            "value" : "REELIVE può mostrare la tua frequenza cardiaca in live."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Moblin kan je hartslag weergeven in de stream."
+            "value" : "REELIVE kan je hartslag weergeven in de stream."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Moblin może pokazać twoje tętno podczas streamu."
+            "value" : "REELIVE może pokazać twoje tętno podczas streamu."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Moblin yayınınızda kalp atış hızınızı gösterebilir."
+            "value" : "REELIVE yayınınızda kalp atış hızınızı gösterebilir."
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Moblin 可以把你的心率顯示在實況上"
+            "value" : "REELIVE 可以把你的心率顯示在實況上"
           }
         },
         "zh-Hant-TW" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Moblin 可以在實況時顯示您的心率。"
+            "value" : "REELIVE 可以在實況時顯示您的心率。"
           }
         },
         "zh-HK" : {
@@ -376,55 +382,55 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Moblin kann deine Herzfrequenz im Stream anzeigen."
+            "value" : "REELIVE kann deine Herzfrequenz im Stream anzeigen."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Moblin can show your heart rate on stream."
+            "value" : "REELIVE can show your heart rate on stream."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Moblin peut afficher votre fréquence cardiaque sur le stream"
+            "value" : "REELIVE peut afficher votre fréquence cardiaque sur le stream"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Moblin può mostrare la tua frequenza cardiaca in live."
+            "value" : "REELIVE può mostrare la tua frequenza cardiaca in live."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Moblin kan je hartslag weergeven in de stream."
+            "value" : "REELIVE kan je hartslag weergeven in de stream."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Moblin może pokazać twoje tętno podczas streamu."
+            "value" : "REELIVE może pokazać twoje tętno podczas streamu."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Moblin yayınınızda kalp atış hızınızı gösterebilir."
+            "value" : "REELIVE yayınınızda kalp atış hızınızı gösterebilir."
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Moblin 可以把你的心率顯示在實況上"
+            "value" : "REELIVE 可以把你的心率顯示在實況上"
           }
         },
         "zh-Hant-TW" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Moblin 可以在實況時顯示您的心率。"
+            "value" : "REELIVE 可以在實況時顯示您的心率。"
           }
         },
         "zh-HK" : {
@@ -442,55 +448,55 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Moblin kann deine Herzfrequenz im Stream anzeigen."
+            "value" : "REELIVE kann deine Herzfrequenz im Stream anzeigen."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Moblin can show your heart rate on stream."
+            "value" : "REELIVE can show your heart rate on stream."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Moblin peut afficher votre fréquence cardiaque sur le stream"
+            "value" : "REELIVE peut afficher votre fréquence cardiaque sur le stream"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Moblin può mostrare la tua frequenza cardiaca in live."
+            "value" : "REELIVE può mostrare la tua frequenza cardiaca in live."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Moblin kan je hartslag weergeven in de stream."
+            "value" : "REELIVE kan je hartslag weergeven in de stream."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Moblin może pokazać twoje tętno podczas streamu."
+            "value" : "REELIVE może pokazać twoje tętno podczas streamu."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Moblin yayınınızda kalp atış hızınızı gösterebilir."
+            "value" : "REELIVE yayınınızda kalp atış hızınızı gösterebilir."
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Moblin 可以把你的心率顯示在實況上"
+            "value" : "REELIVE 可以把你的心率顯示在實況上"
           }
         },
         "zh-Hant-TW" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Moblin 可以在實況時顯示您的心率。"
+            "value" : "REELIVE 可以在實況時顯示您的心率。"
           }
         },
         "zh-HK" : {
@@ -508,31 +514,31 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Moblin verwendet Localhost als Eingabe und Ausgabe für die SRT-Bibliothek."
+            "value" : "REELIVE verwendet Localhost als Eingabe und Ausgabe für die SRT-Bibliothek."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Moblin uses localhost as input and output to SRT library."
+            "value" : "REELIVE uses localhost as input and output to SRT library."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Moblin utiliza localhost como entrada y salida a la librería SRT"
+            "value" : "REELIVE utiliza localhost como entrada y salida a la librería SRT"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Moblin doit devenir un serveur local pour la réception et l'envoi SRT."
+            "value" : "REELIVE doit devenir un serveur local pour la réception et l'envoi SRT."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Moblin utilizza localhost come input e output per la libreria SRT."
+            "value" : "REELIVE utilizza localhost come input e output per la libreria SRT."
           }
         },
         "ko" : {
@@ -544,37 +550,37 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Moblin gebruikt localhost als invoer en uitvoer naar de SRT-bibliotheek."
+            "value" : "REELIVE gebruikt localhost als invoer en uitvoer naar de SRT-bibliotheek."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Moblin używa localhost jako wejście i wyjście użyte w połączeniach SRT"
+            "value" : "REELIVE używa localhost jako wejście i wyjście użyte w połączeniach SRT"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Moblin использует localhost для ввода и вывода в библиотеке SRT"
+            "value" : "REELIVE использует localhost для ввода и вывода в библиотеке SRT"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Moblin yerel ağı SRT kütüphanesi için kullanır."
+            "value" : "REELIVE yerel ağı SRT kütüphanesi için kullanır."
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Moblin 使用本地端作為 SRT 函式庫的輸入與輸出。"
+            "value" : "REELIVE 使用本地端作為 SRT 函式庫的輸入與輸出。"
           }
         },
         "zh-Hant-TW" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Moblin 使用本機作為輸入與輸出，連接到 SRT 函式庫。\nMoblin 將使用本機進行影音串流傳輸。"
+            "value" : "REELIVE 使用本機作為輸入與輸出，連接到 SRT 函式庫。\nREELIVE 將使用本機進行影音串流傳輸。"
           }
         },
         "zh-HK" : {
@@ -592,19 +598,19 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Moblin kann deinen Standort und/oder deine Geschwindigkeit auf dem Bildschirm anzeigen und streamen."
+            "value" : "REELIVE kann deinen Standort und/oder deine Geschwindigkeit auf dem Bildschirm anzeigen und streamen."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Moblin can display your location and/or speed on screen and stream."
+            "value" : "REELIVE can display your location and/or speed on screen and stream."
           }
         },
         "zh-Hant-TW" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Moblin 可以在螢幕和串流畫面上顯示您的定位和/或速度。"
+            "value" : "REELIVE 可以在螢幕和串流畫面上顯示您的定位和/或速度。"
           }
         }
       }
@@ -616,61 +622,61 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Moblin kann deinen Standort und/oder deine Geschwindigkeit auf dem Bildschirm anzeigen und streamen."
+            "value" : "REELIVE kann deinen Standort und/oder deine Geschwindigkeit auf dem Bildschirm anzeigen und streamen."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Moblin can display your location and/or speed on screen and stream."
+            "value" : "REELIVE can display your location and/or speed on screen and stream."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Moblin peut afficher votre position et/ou votre vitesse sur l’écran et sur le stream."
+            "value" : "REELIVE peut afficher votre position et/ou votre vitesse sur l’écran et sur le stream."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Moblin può visualizzare la tua posizione e/o la velocità sullo schermo e in streaming."
+            "value" : "REELIVE può visualizzare la tua posizione e/o la velocità sullo schermo e in streaming."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Moblin kan uw locatie en/of snelheid op het scherm weergeven en streamen."
+            "value" : "REELIVE kan uw locatie en/of snelheid op het scherm weergeven en streamen."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Moblin może pokazać twoją lokalizacje i/lub prędkość na ekranie i podczas streamu"
+            "value" : "REELIVE może pokazać twoją lokalizacje i/lub prędkość na ekranie i podczas streamu"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Moblin может отображать ваше местоположение и/или скорость на экране и на стриме."
+            "value" : "REELIVE может отображать ваше местоположение и/или скорость на экране и на стриме."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Moblin konumunuzu ve hızınızı yayınınızda gösterebilir."
+            "value" : "REELIVE konumunuzu ve hızınızı yayınınızda gösterebilir."
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Moblin 可以顯示你的位置、時速等資訊於實況畫面上。"
+            "value" : "REELIVE 可以顯示你的位置、時速等資訊於實況畫面上。"
           }
         },
         "zh-Hant-TW" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Moblin 可以在實況及畫面上顯示您的定位和移動速度。"
+            "value" : "REELIVE 可以在實況及畫面上顯示您的定位和移動速度。"
           }
         },
         "zh-HK" : {
@@ -688,31 +694,31 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Moblin streamt live den Ton vom Mikrofon."
+            "value" : "REELIVE streamt live den Ton vom Mikrofon."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Moblin live streams audio from the microphone."
+            "value" : "REELIVE live streams audio from the microphone."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Moblin transmite en directo el audio del micrófono"
+            "value" : "REELIVE transmite en directo el audio del micrófono"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Moblin utilise le microphone pour capter l'audio à diffuser."
+            "value" : "REELIVE utilise le microphone pour capter l'audio à diffuser."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Moblin trasmette l'audio in live streaming dal microfono."
+            "value" : "REELIVE trasmette l'audio in live streaming dal microfono."
           }
         },
         "ko" : {
@@ -724,37 +730,37 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Moblin streamt live audio via de microfoon."
+            "value" : "REELIVE streamt live audio via de microfoon."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Moblin może przekazywać dźwięk z milkrofonu"
+            "value" : "REELIVE może przekazywać dźwięk z milkrofonu"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Moblin транслирует аудио с микрофона."
+            "value" : "REELIVE транслирует аудио с микрофона."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Moblin yayın yaparken mikrofonunuzu kullanır."
+            "value" : "REELIVE yayın yaparken mikrofonunuzu kullanır."
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Moblin 串流音源來自麥克風。"
+            "value" : "REELIVE 串流音源來自麥克風。"
           }
         },
         "zh-Hant-TW" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Moblin 透過麥克風音訊進行實況。"
+            "value" : "REELIVE 透過麥克風音訊進行實況。"
           }
         },
         "zh-HK" : {
@@ -772,31 +778,31 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Moblin zeigt ausgewählte Bilder als Overlays an."
+            "value" : "REELIVE zeigt ausgewählte Bilder als Overlays an."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Moblin shows selected images as overlays."
+            "value" : "REELIVE shows selected images as overlays."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Moblin muestra las imágenes seleccionadas en el overlay"
+            "value" : "REELIVE muestra las imágenes seleccionadas en el overlay"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Moblin accède à la bibliothèque pour afficher des images stockées localement."
+            "value" : "REELIVE accède à la bibliothèque pour afficher des images stockées localement."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Moblin può mostrare l'immagine selezionata come overlay"
+            "value" : "REELIVE può mostrare l'immagine selezionata come overlay"
           }
         },
         "ko" : {
@@ -808,37 +814,37 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Moblin toont geselecteerde afbeeldingen als overlays."
+            "value" : "REELIVE toont geselecteerde afbeeldingen als overlays."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Moblin pokazuje wybrane obrazy jako warstwy"
+            "value" : "REELIVE pokazuje wybrane obrazy jako warstwy"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Moblin отображает выбранные изображения как оверлеи."
+            "value" : "REELIVE отображает выбранные изображения как оверлеи."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Moblin seçilen görüntüleri üst üste yerleştirir."
+            "value" : "REELIVE seçilen görüntüleri üst üste yerleştirir."
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Moblin 顯示所選圖片為圖層。"
+            "value" : "REELIVE 顯示所選圖片為圖層。"
           }
         },
         "zh-Hant-TW" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Moblin 將選定圖片用懸浮顯示。"
+            "value" : "REELIVE 將選定圖片用懸浮顯示。"
           }
         },
         "zh-HK" : {
@@ -856,31 +862,31 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Moblin zeigt ausgewählte Bilder als Overlays an."
+            "value" : "REELIVE zeigt ausgewählte Bilder als Overlays an."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Moblin shows selected images as overlays."
+            "value" : "REELIVE shows selected images as overlays."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Moblin muestra las imágenes seleccionadas en el overlay"
+            "value" : "REELIVE muestra las imágenes seleccionadas en el overlay"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Moblin affiche les images sélectionnés en calques dans la vue."
+            "value" : "REELIVE affiche les images sélectionnés en calques dans la vue."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Moblin può mostrare l'immagine selezionata come overlay"
+            "value" : "REELIVE può mostrare l'immagine selezionata come overlay"
           }
         },
         "ko" : {
@@ -892,37 +898,37 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Moblin toont geselecteerde afbeeldingen als overlays."
+            "value" : "REELIVE toont geselecteerde afbeeldingen als overlays."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Moblin pokazuje wybrane obrazy jako warstwy"
+            "value" : "REELIVE pokazuje wybrane obrazy jako warstwy"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Moblin отображает выбранные изображения как оверлеи."
+            "value" : "REELIVE отображает выбранные изображения как оверлеи."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Moblin seçilen görüntüleri üst üste yerleştirir."
+            "value" : "REELIVE seçilen görüntüleri üst üste yerleştirir."
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Moblin 顯示所選圖片為圖層。"
+            "value" : "REELIVE 顯示所選圖片為圖層。"
           }
         },
         "zh-Hant-TW" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Moblin 將選定圖片用懸浮顯示。"
+            "value" : "REELIVE 將選定圖片用懸浮顯示。"
           }
         },
         "zh-HK" : {
@@ -940,55 +946,55 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Moblin kann dem Stream eine Transkription hinzufügen."
+            "value" : "REELIVE kann dem Stream eine Transkription hinzufügen."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Moblin can add transcription to the stream."
+            "value" : "REELIVE can add transcription to the stream."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Moblin peut ajouter la transcription au stream"
+            "value" : "REELIVE peut ajouter la transcription au stream"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Moblin può aggiungere la trascrizione alla stream."
+            "value" : "REELIVE può aggiungere la trascrizione alla stream."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Moblin kan transcriptie aan de stream toevoegen."
+            "value" : "REELIVE kan transcriptie aan de stream toevoegen."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Moblin może transkrybować stream"
+            "value" : "REELIVE może transkrybować stream"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Moblin yayınınızda altyazı ekleyebilir."
+            "value" : "REELIVE yayınınızda altyazı ekleyebilir."
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Moblin 可以增加轉場到實況中"
+            "value" : "REELIVE 可以增加轉場到實況中"
           }
         },
         "zh-Hant-TW" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Moblin 可以將語音自動轉成文字顯示於實況。"
+            "value" : "REELIVE 可以將語音自動轉成文字顯示於實況。"
           }
         },
         "zh-HK" : {

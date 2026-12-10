@@ -17,7 +17,7 @@ struct ReLiveTableView: View {
                 // Header
                 HStack {
                     VStack(alignment: .leading, spacing: 2) {
-                        Text("ReLive Streamer")
+                        Text("REELIVE Streamer")
                             .font(.system(size: 22, weight: .black))
                             .foregroundColor(.white)
                         Text("Tisch auswählen")
@@ -25,7 +25,7 @@ struct ReLiveTableView: View {
                             .foregroundColor(.gray)
                     }
                     Spacer()
-                    Button("Logout") {
+                    Button("Abmelden") {
                         auth.logout()
                     }
                     .font(.caption)
@@ -61,7 +61,8 @@ struct ReLiveTableView: View {
                                 }
                             }
 
-                            // Manueller RTMP
+                            // Manueller RTMP (nur ohne Gratis-Sperre)
+                            if !reLiveLocked {
                             VStack(alignment: .leading, spacing: 8) {
                                 Button(action: { showCustom.toggle() }) {
                                     HStack {
@@ -98,6 +99,7 @@ struct ReLiveTableView: View {
                             .background(Color.white.opacity(0.06))
                             .cornerRadius(14)
                             .padding(.horizontal)
+                            }
                         }
                         .padding(.vertical, 12)
                     }
@@ -249,7 +251,7 @@ struct TableCard: View {
                 Text(table.name)
                     .font(.system(size: 16, weight: .semibold))
                     .foregroundColor(.white)
-                if let config = table.stream_config {
+                if let config = table.stream_config, !reLiveLocked {
                     Text(config.rtmp_url)
                         .font(.caption2)
                         .foregroundColor(.gray)
@@ -263,7 +265,7 @@ struct TableCard: View {
                 }
             }
             Spacer()
-            Button("Stream ▶") {
+            Button("Senden ▶") {
                 onSelect()
             }
             .font(.system(size: 13, weight: .bold))

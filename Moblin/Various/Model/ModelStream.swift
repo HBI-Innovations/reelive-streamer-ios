@@ -84,6 +84,9 @@ extension Model {
             )
             return
         }
+        guard reLiveCheckDestination() else {
+            return
+        }
         if database.location.resetWhenGoingLive {
             resetLocationData()
         }
@@ -171,6 +174,11 @@ extension Model {
     }
 
     func startNetStream() {
+        if reLiveLocked, !reLiveIsAllowedDestination(stream.url) {
+            logger.info("stream: Ziel nicht erlaubt, Start abgebrochen")
+            _ = stopStream()
+            return
+        }
         streamState = .connecting
         latestLowBitrateTime = .now
         moblink.streamer?.stopTunnels()
@@ -363,7 +371,7 @@ extension Model {
             portrait: stream.portrait,
             timecodesEnabled: isTimecodesEnabled(),
             builtinAudioDelay: database.debug.builtinAudioAndVideoDelay,
-            destinations: stream.multiStreaming.destinations,
+            destinations: reLiveLocked ? [] : stream.multiStreaming.destinations,
             srtImplementation: stream.srt.implementation,
             limitAdaptiveBitrateByTransportBitrate: stream.rateControl != .cbr
         )

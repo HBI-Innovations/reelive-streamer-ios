@@ -180,6 +180,22 @@ final class ReLiveDevice: ObservableObject {
         lastMessage = nil
     }
 
+    /// 401 vom Server: Zugang ist widerrufen. Nur verwerfen, wenn inzwischen kein neuer da ist.
+    private func unauthorized(tokenUsed: String?) {
+        guard let tokenUsed, Self.storedToken() == tokenUsed else {
+            return
+        }
+        remove()
+        lastMessage = "Tisch-Zugang widerrufen – bitte Tisch neu wählen"
+        model?.makeErrorToast(title: "Tisch-Zugang widerrufen", subTitle: "Bitte den Tisch neu wählen.")
+    }
+
+    private func vibrate() {
+        try? AVAudioSession.sharedInstance().setAllowHapticsAndSystemSoundsDuringRecording(true)
+        let generator = UINotificationFeedbackGenerator()
+        generator.notificationOccurred(.success)
+    }
+
     @discardableResult
     private func fetchMe() async -> Bool {
         do {
@@ -210,6 +226,7 @@ final class ReLiveDevice: ObservableObject {
         }
         lastPressAt = now
         pressCount += 1
+        vibrate()
         let clientEventId = UUID()
         let deviceTime = ISO8601DateFormatter().string(from: now)
 
@@ -234,6 +251,7 @@ final class ReLiveDevice: ObservableObject {
     /// Meldet den Druck, bis der Server antwortet (gleiche Kennung - der Server zählt ihn nur einmal).
     private func report(clientEventId: UUID, deviceTime: String) async -> String? {
         let started = Date()
+        let tokenUsed = Self.storedToken()
         var warned = false
         let body: [String: Any] = ["clientEventId": clientEventId.uuidString.lowercased(), "deviceTime": deviceTime]
         while Date().timeIntervalSince(started) < Self.reportGiveUp {
@@ -249,6 +267,9 @@ final class ReLiveDevice: ObservableObject {
                 }
             } catch let DeviceError.http(status, text) where status == 401 || status == 403 {
                 lastMessage = text
+                if status == 401 {
+                    unauthorized(tokenUsed: tokenUsed)
+                }
                 break
             } catch {
                 lastMessage = Self.short(error)
@@ -283,6 +304,7 @@ final class ReLiveDevice: ObservableObject {
     private func pollLoop() async {
         var failures = 0
         while !Task.isCancelled {
+            let tokenUsed = Self.storedToken()
             do {
                 let (json, _) = try await request("GET", "/commands?wait=25", timeout: 35)
                 connected = true
@@ -291,9 +313,10 @@ final class ReLiveDevice: ObservableObject {
                     await handle(command: command)
                 }
             } catch let DeviceError.http(status, text) where status == 401 {
-                // Zugang widerrufen: nicht weiter anklopfen
+                // Zugang widerrufen: verwerfen, damit er nicht im Schlüsselbund hängen bleibt
                 connected = false
                 lastMessage = text
+                unauthorized(tokenUsed: tokenUsed)
                 return
             } catch {
                 if Task.isCancelled { return }
@@ -309,6 +332,36 @@ final class ReLiveDevice: ObservableObject {
     private func handle(command: [String: Any]) async {
         guard let id = command["id"] as? String else { return }
         commandCount += 1
+        if let model {
+            switch command["type"] as? String {
+            case "streamConfig":
+                if let config = command["config"] as? [String: Any] {
+                    ReLiveStreamConfig.shared.receive(config, model: model)
+                    await ack(id, accepted: true, error: nil)
+                } else {
+                    await ack(id, accepted: false, error: "Sollzustand fehlt")
+                }
+                return
+            case "upload_mode":
+                ReLiveReplayUploader.shared.mode = command["mode"] as? String ?? ""
+                await ack(id, accepted: true, error: nil)
+                return
+            case "upload_pending":
+                ReLiveReplayUploader.shared.uploadPendingNow()
+                await ack(id, accepted: true, error: nil)
+                return
+            case "restartStream":
+                let revision = command["revision"] as? Int ?? 0
+                if let config = command["config"] as? [String: Any] {
+                    ReLiveStreamConfig.shared.receive(config, model: model)
+                }
+                let (ok, info) = await ReLiveStreamConfig.shared.restart(revision: revision, model: model)
+                await ack(id, accepted: ok, error: info)
+                return
+            default:
+                break
+            }
+        }
         guard command["type"] as? String == "saveReplay", let eventId = command["eventId"] as? String else {
             await ack(id, accepted: false, error: "Unbekannter Auftrag")
             return
@@ -352,13 +405,32 @@ final class ReLiveDevice: ObservableObject {
                 "commandFailedCount": commandFailedCount,
                 "uploadQueue": uploader.queueLength,
                 "uploadError": uploader.lastError ?? NSNull(),
+                "uploadMode": uploader.mode,
+                "pendingCount": uploader.queueLength,
+                "pendingBytes": uploader.pendingBytes,
                 "replayEnabled": model?.stream.replay.enabled ?? false,
                 "live": model?.isLive ?? false,
                 "sentAt": ISO8601DateFormatter().string(from: Date()),
             ]
-            if let (json, _) = try? await request("POST", "/heartbeat", body: body) {
-                testMode = json["testMode"] as? Bool ?? false
+            var fullBody = body
+            uploader.kick()
+            if let model {
+                ReLiveStreamConfig.shared.apply(model: model)
+                fullBody["stream"] = ReLiveStreamConfig.shared.report(model: model)
+                fullBody["streamUrlHost"] = URLComponents(string: model.stream.url)?.host ?? NSNull()
+                fullBody["overlayError"] = ReLiveOverlayStatus.lastError ?? NSNull()
             }
+            let tokenUsed = Self.storedToken()
+            do {
+                let (json, _) = try await request("POST", "/heartbeat", body: fullBody)
+                testMode = json["testMode"] as? Bool ?? false
+                if let model, let config = json["streamConfig"] as? [String: Any] {
+                    ReLiveStreamConfig.shared.receive(config, model: model)
+                }
+            } catch let DeviceError.http(status, _) where status == 401 {
+                unauthorized(tokenUsed: tokenUsed)
+                return
+            } catch {}
             try? await Task.sleep(nanoseconds: 15_000_000_000)
         }
     }

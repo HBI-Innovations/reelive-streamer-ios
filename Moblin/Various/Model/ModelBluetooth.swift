@@ -1,6 +1,6 @@
 import CoreBluetooth
 
-let bluetoothNotAllowedMessage = "⚠️ Moblin is not allowed to use Bluetooth"
+let bluetoothNotAllowedMessage = "⚠️ REELIVE darf Bluetooth nicht verwenden"
 
 extension Model: @preconcurrency CBCentralManagerDelegate {
     func centralManagerDidUpdateState(_: CBCentralManager) {

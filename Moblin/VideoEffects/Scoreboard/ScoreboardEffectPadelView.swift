@@ -34,7 +34,7 @@ private func createPadelPlayer(players: [SettingsWidgetScoreboardPlayer], id: UU
 }
 
 private func findScoreboardPlayer(players: [SettingsWidgetScoreboardPlayer], id: UUID) -> String {
-    players.first(where: { $0.id == id })?.name ?? "🇸🇪 Moblin"
+    players.first(where: { $0.id == id })?.name ?? "REELIVE"
 }
 
 private func padelScoreboardSettingsToEffect(_ scoreboard: SettingsWidgetPadelScoreboard,

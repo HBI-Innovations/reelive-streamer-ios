@@ -5,6 +5,8 @@ let reLiveAPIURL = "https://buzzershot.reelive.de"
 
 @MainActor
 class ReLiveAuthManager: ObservableObject {
+    static let shared = ReLiveAuthManager()
+
     @Published var isLoggedIn: Bool = false
     @Published var token: String? = nil
     @Published var selectedTable: ReLiveTable? = nil
@@ -45,6 +47,8 @@ class ReLiveAuthManager: ObservableObject {
     }
 
     func logout() {
+        // Tisch-Zugang des Handys gleich mit verwerfen (sonst bleibt er im Schlüsselbund hängen)
+        ReLiveDevice.shared.remove()
         deleteToken()
         token = nil
         selectedTable = nil

@@ -4,7 +4,7 @@ import SwiftUI
 struct MoblinApp: App {
     @UIApplicationDelegateAdaptor(AppDelegate.self) var appDelegate
     @StateObject var model: Model
-    @StateObject var reLiveAuth = ReLiveAuthManager()
+    @StateObject var reLiveAuth = ReLiveAuthManager.shared
     static var globalModel: Model?
 
     init() {
@@ -75,8 +75,10 @@ struct MoblinApp: App {
         if let overlayUrl = config.overlay_url, !overlayUrl.isEmpty {
             let browserWidgets = model.database.widgets.filter { $0.type == .browser }
             let widget: SettingsWidget
-            if let existing = browserWidgets.first {
+            if let existing = browserWidgets.first(where: { $0.name == "ReLive Overlay" }) ?? browserWidgets.first {
                 existing.browser.url = overlayUrl
+                // Gratisversion: Einblendung immer an
+                existing.enabled = true
                 widget = existing
             } else {
                 let newWidget = SettingsWidget(name: "ReLive Overlay")

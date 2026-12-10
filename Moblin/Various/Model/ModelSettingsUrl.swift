@@ -151,6 +151,10 @@ extension Model {
         guard reLiveUrls.count < urls.count else {
             return
         }
+        // Gratisversion: kein Einstellungs-Import (könnte fremde Ziele anlegen)
+        guard !reLiveLocked else {
+            return
+        }
         guard !isLive, !isRecording else {
             makeErrorToast(title: String(localized: "Cannot import settings when live or recording"))
             return

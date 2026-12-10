@@ -7,6 +7,14 @@ struct SettingsView: View {
     @ObservedObject var database: Database
 
     var body: some View {
+        if reLiveLocked {
+            ReLiveSettingsView(database: database)
+        } else {
+            fullSettings
+        }
+    }
+
+    private var fullSettings: some View {
         Form {
             if model.isLive {
                 InfoBannerView(text: "Settings that would stop the stream are disabled when live.")

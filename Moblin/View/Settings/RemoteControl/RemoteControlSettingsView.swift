@@ -516,10 +516,10 @@ struct RemoteControlSettingsView: View {
                             ExternalUrlButtonView(
                                 url: "https://moblin.mys-lang.org/moblin-remote-control-relay/assistant.html"
                             ) {
-                                Text(String("Moblin Remote Control Assistant"))
+                                Text(String("REELIVE Fernsteuerung (Assistent)"))
                             }
                             ExternalUrlButtonView(url: "https://moblinremote.com/") {
-                                Text(String("Moblin Remote Control"))
+                                Text(String("REELIVE Fernsteuerung"))
                             }
                         } header: {
                             Text("Websites")

@@ -58,6 +58,7 @@ final class BrowserEffect: VideoEffect, @unchecked Sendable {
     private var stopped = false
     private var suspended = false
     private let snapshotConfiguration: WKSnapshotConfiguration
+    private let reLiveGuard = ReLiveBrowserGuard()
 
     @MainActor
     init(
@@ -95,6 +96,7 @@ final class BrowserEffect: VideoEffect, @unchecked Sendable {
         super.init()
         server.webView = webView
         server.delegate = self
+        webView.navigationDelegate = reLiveGuard
     }
 
     deinit {

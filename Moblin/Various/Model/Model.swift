@@ -899,6 +899,9 @@ final class Model: NSObject, ObservableObject, @unchecked Sendable {
     }
 
     private func makeBuyIconsToastIfNeeded() -> Bool {
+        if reLiveLocked {
+            return false
+        }
         if store.hasBoughtSomething {
             return false
         }
@@ -924,7 +927,11 @@ final class Model: NSObject, ObservableObject, @unchecked Sendable {
     func updateQuickButtonStates() {
         for page in 0 ..< controlBarPages {
             let states = database.quickButtons.filter { button in
-                button.enabled && button.page == page + 1
+                if reLiveLocked {
+                    // Gratisversion: feste, kleine Auswahl auf Seite 1
+                    return page == 0 && reLiveQuickButtons.contains(button.type)
+                }
+                return button.enabled && button.page == page + 1
             }.map { button in
                 if let state = getQuickButtonState(type: button.type) {
                     state.isOn = button.isOn
@@ -2382,7 +2389,7 @@ final class Model: NSObject, ObservableObject, @unchecked Sendable {
     }
 
     func findScoreboardPlayer(id: UUID) -> String {
-        database.scoreboardPlayers.first(where: { $0.id == id })?.name ?? "🇸🇪 Moblin"
+        database.scoreboardPlayers.first(where: { $0.id == id })?.name ?? "REELIVE"
     }
 
     private func updateDigitalClock(now: Date) {
@@ -2401,7 +2408,7 @@ final class Model: NSObject, ObservableObject, @unchecked Sendable {
         if battery.level <= 0.07, !isBatteryCharging(), !isMac(), battery.level != -1 {
             makeWarningToast(title: lowBatteryMessage, vibrate: true)
             if database.chat.botEnabled, database.chat.botSendLowBatteryWarning {
-                sendChatMessage(message: "Moblin bot: \(lowBatteryMessage)")
+                sendChatMessage(message: "REELIVE bot: \(lowBatteryMessage)")
             }
         }
     }
