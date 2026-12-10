@@ -23,12 +23,25 @@ final class ReLiveRemoteSettings {
     /// Zuletzt vom Server erhaltener Sollzustand.
     private(set) var desired: [String: Any]?
     private(set) var desiredRevision = 0
+    private var desiredTableId: String?
+    private static let bitrateKey = "relive.streamConfig.bitrateRevision"
+
+    /// Gespeichert je Tisch, damit ein Tischwechsel neue Vorgaben nicht blockiert
+    /// und ein App-Neustart lokale Werte nicht erneut überschreibt.
+    private static func key(_ base: String) -> String {
+        "\(base).\(ReLiveAuthManager.shared.selectedTable?.id ?? "-")"
+    }
+
     /// Revision, deren Bitrate angewandt ist.
-    private(set) var bitrateRevision = 0
+    private(set) var bitrateRevision: Int {
+        get { UserDefaults.standard.integer(forKey: Self.key(Self.bitrateKey)) }
+        set { UserDefaults.standard.set(newValue, forKey: Self.key(Self.bitrateKey)) }
+    }
+
     /// Revision, deren Codec/Auflösung/Bildrate angewandt sind.
     private(set) var encoderRevision: Int {
-        get { UserDefaults.standard.integer(forKey: Self.appliedKey) }
-        set { UserDefaults.standard.set(newValue, forKey: Self.appliedKey) }
+        get { UserDefaults.standard.integer(forKey: Self.key(Self.appliedKey)) }
+        set { UserDefaults.standard.set(newValue, forKey: Self.key(Self.appliedKey)) }
     }
 
     private(set) var lastError: String?
@@ -38,6 +51,13 @@ final class ReLiveRemoteSettings {
     func receive(_ config: [String: Any], model: Model) {
         guard let revision = config["revision"] as? Int else {
             return
+        }
+        // Tischwechsel: Sollzustand des alten Tisches verwerfen.
+        let tableId = ReLiveAuthManager.shared.selectedTable?.id
+        if tableId != desiredTableId {
+            desired = nil
+            desiredRevision = 0
+            desiredTableId = tableId
         }
         if revision > desiredRevision {
             desired = config
@@ -98,7 +118,7 @@ final class ReLiveRemoteSettings {
     /// Ausdrücklicher Neustart vom Server, damit ausstehende Werte während der Sendung greifen.
     /// Einmal je Revision; ein Stopp durch den Nutzer in der Zwischenzeit bricht ab.
     func restart(revision: Int, model: Model) async -> (Bool, String?) {
-        if UserDefaults.standard.integer(forKey: Self.restartKey) >= revision {
+        if UserDefaults.standard.integer(forKey: Self.key(Self.restartKey)) >= revision {
             return (true, "bereits neu gestartet")
         }
         guard model.isLive else {
@@ -108,7 +128,7 @@ final class ReLiveRemoteSettings {
         guard !restarting else {
             return (false, "Neustart läuft schon")
         }
-        UserDefaults.standard.set(revision, forKey: Self.restartKey)
+        UserDefaults.standard.set(revision, forKey: Self.key(Self.restartKey))
         restarting = true
         _ = model.stopStream()
         restarting = false

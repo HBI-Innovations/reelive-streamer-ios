@@ -340,6 +340,10 @@ struct StreamVideoSettingsView: View {
             FpsSettingsView(stream: stream)
             LowLightBoostSettingsView(stream: stream)
             CodecSettingsView(stream: stream)
+            if reLiveLocked, !database.showAllSettings {
+                // REELIVE: Bitrate gehört zu den Grundeinstellungen der Gratisversion.
+                BitrateSettingsView(database: database, stream: stream)
+            }
             if database.showAllSettings {
                 RateControlView(stream: stream)
                 BitrateSettingsView(database: database, stream: stream)

@@ -128,6 +128,24 @@ class ReplayEffectReplayReader: @unchecked Sendable {
 
     @MainActor
     private func createOverlay(size: CMVideoDimensions) -> CIImage? {
+        // REELIVE: Replay-Logo statt Text, oben rechts, 26 % (hochkant 42 %) der Bildbreite.
+        if let cgImage = UIImage(named: "ReLiveReplayLogo")?.cgImage {
+            let logo = CIImage(cgImage: cgImage)
+            let width = Double(size.width)
+            let height = Double(size.height)
+            let share = size.isPortrait() ? 0.42 : 0.26
+            let factor = width * share / logo.extent.width
+            let scaled = logo.transformed(by: CGAffineTransform(scaleX: factor, y: factor))
+            let margin = width * 0.02
+            let x = width - scaled.extent.width - margin
+            let y = height - scaled.extent.height - margin
+            return scaled.translated(x: x, y: y)
+        }
+        return createTextOverlay(size: size)
+    }
+
+    @MainActor
+    private func createTextOverlay(size: CMVideoDimensions) -> CIImage? {
         let scale = Double(size.width) / (size.isPortrait() ? 1080 : 1920)
         let text = HStack {
             ZStack {

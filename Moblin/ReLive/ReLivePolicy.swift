@@ -24,6 +24,7 @@ func reLiveIsAllowedDestination(_ urlString: String) -> Bool {
 /// Schnellknöpfe der Gratisversion.
 let reLiveQuickButtons: Set<SettingsQuickButtonType> = [
     .torch, .mute, .mic, .instantReplay, .lockScreen, .grid, .cameraLevel,
+    .bitrate, .record, .recordings, .snapshot, .blackScreen, .cameraPreview, .replay,
 ]
 
 extension Model {

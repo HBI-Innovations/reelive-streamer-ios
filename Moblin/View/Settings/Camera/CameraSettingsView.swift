@@ -201,7 +201,7 @@ struct CameraSettingsView: View {
 
     var body: some View {
         Form {
-            if stream !== fallbackStream, !reLiveLocked {
+            if stream !== fallbackStream {
                 ShortcutSectionView {
                     NavigationLink {
                         StreamVideoSettingsView(database: database, stream: stream)

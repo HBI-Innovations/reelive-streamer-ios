@@ -32,6 +32,11 @@ struct ReLiveSettingsView: View {
             }
             Section {
                 NavigationLink {
+                    StreamVideoSettingsView(database: database, stream: model.stream)
+                } label: {
+                    Label("Video", systemImage: "dot.radiowaves.left.and.right")
+                }
+                NavigationLink {
                     CameraSettingsView(database: database, stream: model.stream, color: database.color)
                 } label: {
                     Label("Camera", systemImage: "camera")
